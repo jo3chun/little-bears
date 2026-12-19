@@ -92,7 +92,48 @@ function checkLiteracy(ex: Exercise, lang: Lang) {
   expect(new Set(shown).size, `${where} ${shown.join('|')}`).toBe(shown.length);
 }
 
-const check = (ex: Exercise, lang: Lang) => (ex.subject === 'numbers' ? checkNumbers(ex) : checkLiteracy(ex, lang));
+function checkMusic(ex: Exercise, lang: Lang) {
+  checkText(ex, lang);
+  const where = `${ex.type} ${ex.signature}`;
+  for (const m of [ex.question, ex.hint, ex.praise, ex.helper, ex.speech]) {
+    if (m) expect(m.key in en.strings, `${where} missing key ${m.key}`).toBe(true);
+  }
+  const vis = ex.visual;
+  if (vis.kind === 'instrumentIntro' || vis.kind === 'compose') return;
+  if (vis.kind === 'drumEcho') {
+    expect(vis.target, where).toBeGreaterThanOrEqual(1);
+    expect(vis.cue.events.length, where).toBe(vis.target);
+    return;
+  }
+  if (vis.kind === 'playBack') {
+    for (const n of vis.target) expect(vis.keys, where).toContain(n);
+    if (vis.cue) expect(vis.cue.events.map((e) => e.n), where).toEqual(vis.target);
+    return;
+  }
+  const values = ex.choices.map((c) => c.value);
+  expect(values.length, where).toBeGreaterThanOrEqual(2);
+  expect(values.filter((v) => v === ex.answer), where).toHaveLength(1);
+  expect(new Set(values).size, where).toBe(values.length);
+  const shown = ex.choices.map((c) => c.icon ?? c.pattern?.join('') ?? (c.note !== undefined ? `n${c.note}` : c.notes?.join('.')) ?? '');
+  expect(new Set(shown).size, `${where} ${shown.join('|')}`).toBe(shown.length);
+  for (const c of ex.choices) if (c.icon) expect(`music.icon.${c.icon}` in en.strings, `${where} ${c.icon}`).toBe(true);
+  const right = ex.choices.find((c) => c.value === ex.answer)!;
+  if (vis.kind === 'musicRow') {
+    const items = vis.items;
+    expect(items.indexOf(null), where).toBe(items.length - 1);
+    const key = (i: number) => JSON.stringify(items[i]);
+    let p = 1;
+    while (p < items.length - 1 && !items.slice(p, -1).every((_, k) => key(k + p) === key(k))) p++;
+    expect(p, `${where} no repeating unit`).toBeLessThan(items.length - 1);
+    const expected = items[items.length - 1 - p]!;
+    if (expected.note !== undefined) expect(right.note, where).toBe(expected.note);
+    else expect(right.icon, where).toBe(expected.icon);
+  }
+  if (ex.type === 'rhythmMatch' && vis.kind === 'musicListen') expect(vis.cue.events.map((e) => e.at), where).toEqual(right.pattern!.flatMap((x, i) => (x ? [i] : [])));
+  if (ex.type === 'melodyMatch' && vis.kind === 'musicListen') expect(vis.cue.events.map((e) => e.n), where).toEqual(right.notes);
+}
+
+const check = (ex: Exercise, lang: Lang) => (ex.subject === 'numbers' ? checkNumbers(ex) : ex.subject === 'music' ? checkMusic(ex, lang) : checkLiteracy(ex, lang));
 
 describe('learning engine', () => {
   it('generates valid, unambiguous exercises for every activity and language', () => {
@@ -120,7 +161,7 @@ describe('learning engine', () => {
           expect(qs).toHaveLength(l.assessmentCount);
           qs.forEach((q) => check(q, lang));
           expect(qs.every((q) => q.scored && q.sourceActivityId)).toBe(true);
-          expect(new Set(qs.map((q) => q.sourceActivityId)).size).toBeGreaterThan(Math.min(3, l.activities.filter((a) => !a.practiceOnly).length - 1));
+          expect(new Set(qs.map((q) => q.sourceActivityId)).size).toBeGreaterThan(Math.min(3, l.activities.filter((a) => !a.practiceOnly && !a.noAssessment).length - 1));
         }
       }
     }
@@ -134,7 +175,7 @@ describe('learning engine', () => {
   });
 
   it('has five levels in each subject', () => {
-    for (const s of ['numbers', 'reading', 'writing'] as const) expect(levels.filter((l) => l.subject === s)).toHaveLength(5);
+    for (const s of ['numbers', 'reading', 'writing', 'music'] as const) expect(levels.filter((l) => l.subject === s)).toHaveLength(5);
   });
 });
 

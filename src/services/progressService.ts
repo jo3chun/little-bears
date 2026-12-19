@@ -7,6 +7,8 @@ import type {
   Exercise,
   LevelId,
   LevelKey,
+  MusicProgress,
+  Song,
   ObjectKind,
   SessionRecord,
   Subject,
@@ -260,6 +262,7 @@ function earnedBadges(p: ChildProfile, perfect: boolean): string[] {
   add('little-genius', levelsOf('numbers').every((l) => isLevelPassed(p, l.key)));
   add('bookworm', levelsOf('reading').every((l) => isLevelPassed(p, l.key)));
   add('pencil-pro', levelsOf('writing').every((l) => isLevelPassed(p, l.key)));
+  add('music-maestro', levelsOf('music').every((l) => isLevelPassed(p, l.key)));
   add('little-learner', levels.every((l) => isLevelPassed(p, l.key)));
   add('all-rounder', subjectIds.every((s) => levelsOf(s).some((l) => l.activities.some((a) => isActivityComplete(p, a.id)))));
   return out;
@@ -336,3 +339,38 @@ export function exportData(data: AppData): string {
 }
 
 export { getActivity };
+
+/* ---------------- music ---------------- */
+
+const musicOf = (p: ChildProfile): MusicProgress => p.music ?? { heard: [], songs: [] };
+
+/** Remember which instruments and sounds a child has listened to (for the parent overview). */
+export function markHeard(profileId: string, ids: string[]): void {
+  const p = store.get().profiles.find((x) => x.id === profileId);
+  if (!p) return;
+  const m = musicOf(p);
+  const fresh = ids.filter((id) => !m.heard.includes(id));
+  if (!fresh.length) return;
+  updateProfile(profileId, (q) => {
+    const mm = musicOf(q);
+    return { ...q, music: { ...mm, heard: Array.from(new Set([...mm.heard, ...fresh])) } };
+  });
+}
+
+export const MAX_SONGS = 30;
+
+export function saveSong(profileId: string, song: Omit<Song, 'id' | 'createdAt'>): Song {
+  const full: Song = { ...song, id: uid(), createdAt: Date.now() };
+  updateProfile(profileId, (p) => {
+    const m = musicOf(p);
+    return { ...p, music: { ...m, songs: [full, ...m.songs].slice(0, MAX_SONGS) } };
+  });
+  return full;
+}
+
+export function deleteSong(profileId: string, songId: string): void {
+  updateProfile(profileId, (p) => {
+    const m = musicOf(p);
+    return { ...p, music: { ...m, songs: m.songs.filter((s) => s.id !== songId) } };
+  });
+}

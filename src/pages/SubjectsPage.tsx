@@ -31,7 +31,7 @@ export default function SubjectsPage() {
           </div>
           <Bear size={72} wave className="hidden shrink-0 sm:block" />
         </div>
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {subjects.map((s) => {
             const frac = progress.overall(s.id);
             const level = progress.currentLevel(s.id);

@@ -1,5 +1,6 @@
 import type { LangPack, Strings } from './types';
 import { literacyFr } from './literacy/fr';
+import { musicFr } from './music/fr';
 
 const numbers = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'];
 
@@ -42,7 +43,7 @@ export const strings: Strings = {
   'nav.close': 'Fermer',
 
   'home.welcome': 'Bienvenue chez Little Bears !',
-  'home.intro': 'Un endroit calme où les petits oursons apprennent à compter, à lire et à écrire, pas à pas.',
+  'home.intro': 'Un endroit calme où les petits oursons apprennent à compter, à lire, à écrire et à faire de la musique, pas à pas.',
   'home.start': 'Commencer',
   'home.parents': 'Espace parents',
   'home.feature1': 'Cinq niveaux en douceur par matière',
@@ -400,6 +401,7 @@ export const strings: Strings = {
   'update.ready': 'Une nouvelle version est prête.',
   'update.reload': 'Mettre à jour',
   ...literacyFr,
+  ...musicFr,
 };
 
 const pack: LangPack = {

@@ -3,6 +3,7 @@ import type { Choice } from '../../types';
 import { ObjectGroup } from '../common/ObjectGroup';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useVisualScale } from '../../hooks/useMediaQuery';
+import { MusicChoices } from '../music/MusicExercises';
 
 interface Props {
   choices: Choice[];
@@ -17,6 +18,8 @@ export function ChoiceGrid({ choices, answer, solved, eliminated, onPick }: Prop
   const scale = useVisualScale();
   const { lang } = useLanguage();
   const kind = choices[0]?.display ?? 'numeral';
+  if (kind === 'music' || kind === 'rhythm' || kind === 'note' || kind === 'melody')
+    return <MusicChoices choices={choices} answer={answer} solved={solved} eliminated={eliminated} onPick={onPick} />;
   if (kind === 'letter' || kind === 'text' || kind === 'picture' || kind === 'yesno')
     return <LiteracyChoices choices={choices} answer={answer} solved={solved} eliminated={eliminated} onPick={onPick} lang={lang} />;
   const isGroup = choices.some((c) => c.display !== 'numeral');

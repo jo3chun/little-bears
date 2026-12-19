@@ -15,7 +15,7 @@ export default defineConfig({
       manifest: {
         name: 'Little Bears',
         short_name: 'Little Bears',
-        description: 'Calm learning for little bears: numbers, reading and writing. English, Deutsch, Français.',
+        description: 'Calm learning for little bears: numbers, reading, writing and music. English, Deutsch, Français.',
         lang: 'en',
         start_url: './',
         scope: './',

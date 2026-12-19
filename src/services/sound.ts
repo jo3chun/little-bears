@@ -2,11 +2,22 @@
 
 let ctx: AudioContext | null = null;
 
-function audio(): AudioContext | null {
+export function audio(): AudioContext | null {
   if (typeof window === 'undefined') return null;
   const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!AC) return null;
-  if (!ctx) ctx = new AC();
+  if (!ctx) {
+    // On iPad and iPhone, Web Audio is silent while the ring switch is on unless the page asks for playback audio.
+    const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+    if (session) {
+      try {
+        session.type = 'playback';
+      } catch {
+        /* not supported */
+      }
+    }
+    ctx = new AC();
+  }
   if (ctx.state === 'suspended') void ctx.resume();
   return ctx;
 }

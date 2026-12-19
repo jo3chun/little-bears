@@ -1,9 +1,11 @@
+import type { Cue, Instrument, SoundId } from '../services/music';
+
 export type Lang = 'en' | 'de' | 'fr';
 
 export type LevelId = 1 | 2 | 3 | 4 | 5;
 
-/** The three learning worlds of Little Bears. */
-export type Subject = 'numbers' | 'reading' | 'writing';
+/** The learning worlds of Little Bears. */
+export type Subject = 'numbers' | 'reading' | 'writing' | 'music';
 
 /** A level within a subject, e.g. "reading-2". */
 export type LevelKey = `${Subject}-${LevelId}`;
@@ -55,7 +57,25 @@ export type ExerciseType =
   | 'dots'
   | 'spell'
   | 'sentenceBuild'
-  | 'punctuation';
+  | 'punctuation'
+  /* music */
+  | 'soundMatch'
+  | 'highLow'
+  | 'loudQuiet'
+  | 'instrumentWhich'
+  | 'fastSlow'
+  | 'rhythmMatch'
+  | 'rhythmPattern'
+  | 'rhythmEcho'
+  | 'instrumentFamily'
+  | 'instrumentName'
+  | 'melodyUpDown'
+  | 'higherNote'
+  | 'noteFind'
+  | 'melodyEcho'
+  | 'notePattern'
+  | 'melodyMatch'
+  | 'compose';
 
 /** A translatable message: a key into the language dictionary plus parameters. */
 export interface Msg {
@@ -100,7 +120,20 @@ export type Visual =
   | { kind: 'build'; tokens: string[]; tiles: string[]; joiner: '' | ' '; emoji?: string; story?: boolean; prompt?: string; say?: string }
   | { kind: 'trace'; strokes: TraceStroke[]; mode: TraceMode; tolerance: number; ruled?: boolean; emoji?: string; caption?: string; traveller?: string; goal?: string }
   | { kind: 'dots'; points: [number, number][]; emoji: string; closed: boolean }
+  /* music */
+  | { kind: 'musicListen'; cue: Cue; show?: string[] }
+  | { kind: 'musicRow'; items: (MusicItem | null)[]; cue: Cue }
+  | { kind: 'instrumentIntro'; inst: Instrument; notes: number[] }
+  | { kind: 'drumEcho'; cue: Cue; target: number; pad: Instrument }
+  | { kind: 'playBack'; inst: Instrument; keys: number[]; target: number[]; cue?: Cue }
+  | { kind: 'compose'; mode: 'rhythm' | 'melody' | 'band'; steps: number }
   | { kind: 'none' };
+
+/** One picture in a music row: an instrument or sound picture, or a coloured note. */
+export interface MusicItem {
+  icon?: string;
+  note?: number;
+}
 
 /** A tracing path in drawing units: sampled points, in drawing order. */
 export interface TraceStroke {
@@ -112,7 +145,7 @@ export interface TraceStroke {
 /** road: wide path with a traveller; guide: dotted guide; faint: hardly visible guide (writing from memory). */
 export type TraceMode = 'road' | 'guide' | 'faint';
 
-export type ChoiceDisplay = 'numeral' | 'group' | 'side' | 'letter' | 'text' | 'picture' | 'yesno';
+export type ChoiceDisplay = 'numeral' | 'group' | 'side' | 'letter' | 'text' | 'picture' | 'yesno' | 'music' | 'rhythm' | 'note' | 'melody';
 
 export interface Choice {
   id: string;
@@ -128,6 +161,13 @@ export interface Choice {
   emoji?: string;
   /** Read-aloud / accessible name for picture choices */
   say?: string;
+  /** Music: picture id (instrument, sound, high, low …) */
+  icon?: string;
+  /** Music: a rhythm (1 = clap, 0 = rest) */
+  pattern?: number[];
+  /** Music: a note, or a little melody */
+  note?: number;
+  notes?: number[];
 }
 
 export interface Exercise {
@@ -207,6 +247,8 @@ export interface ActivityDef {
   config: GenConfig;
   /** Not scored, only exposure (e.g. Meet the numbers) */
   practiceOnly?: boolean;
+  /** Creative activities stay out of the level's final check */
+  noAssessment?: boolean;
 }
 
 export interface LevelDef {
@@ -290,6 +332,27 @@ export interface ChildProfile {
   timeByDay: Record<string, number>;
   /** Levels a parent unlocked manually */
   unlockedLevels: LevelKey[];
+  /** Music: instruments heard and songs made */
+  music?: MusicProgress;
+}
+
+export interface SongTrack {
+  s: SoundId;
+  /** One entry per step: a note (or 0 for drums), or null for silence */
+  steps: (number | null)[];
+}
+
+export interface Song {
+  id: string;
+  createdAt: number;
+  emoji: string;
+  bpm: number;
+  tracks: SongTrack[];
+}
+
+export interface MusicProgress {
+  heard: string[];
+  songs: Song[];
 }
 
 export interface Settings {

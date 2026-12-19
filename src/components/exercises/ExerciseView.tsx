@@ -7,6 +7,7 @@ import { BigLetter, LetterIntro, LetterRow, ListenPrompt, PictureCard, StoryCard
 import { TileBuilder } from './TileBuilder';
 import { TraceBoard } from './TraceBoard';
 import { DotToDot } from './DotToDot';
+import { ComposeExercise, DrumEcho, InstrumentIntro, ListenButton, MusicRowView, PlayBack } from '../music/MusicExercises';
 
 interface Props {
   ex: Exercise;
@@ -60,6 +61,11 @@ export function ExerciseView({ ex, solved, eliminated, onPick, onAttempt, onCoun
     );
   if (v.kind === 'dots')
     return <DotToDot points={v.points} emoji={v.emoji} closed={v.closed} solved={solved} onStep={(n) => onCount(n)} onAttempt={onAttempt} />;
+
+  if (v.kind === 'instrumentIntro') return <InstrumentIntro inst={v.inst} notes={v.notes} />;
+  if (v.kind === 'drumEcho') return <DrumEcho cue={v.cue} target={v.target} pad={v.pad} solved={solved} onAttempt={onAttempt} />;
+  if (v.kind === 'playBack') return <PlayBack inst={v.inst} keys={v.keys} target={v.target} cue={v.cue} solved={solved} onAttempt={onAttempt} />;
+  if (v.kind === 'compose') return <ComposeExercise mode={v.mode} steps={v.steps} solved={solved} onAttempt={onAttempt} />;
 
   if (ex.type === 'dragDrop' && v.kind === 'basket') {
     return (
@@ -130,6 +136,16 @@ export function ExerciseView({ ex, solved, eliminated, onPick, onAttempt, onCoun
     case 'text':
       picture = <TextCard text={v.text} size={v.size} emoji={v.emoji} />;
       break;
+    case 'musicListen': {
+      const beats = v.show && v.show.length === 0 ? Math.round(Math.max(...v.cue.events.map((e) => e.at), 0)) + 1 : undefined;
+      picture = <ListenButton cue={v.cue} show={v.show} beats={beats && beats < 4 ? 4 : beats} />;
+      break;
+    }
+    case 'musicRow': {
+      const c = solved ? ex.choices.find((x) => x.value === ex.answer) : undefined;
+      picture = <MusicRowView items={v.items} cue={v.cue} solvedItem={c ? (c.note !== undefined ? { note: c.note } : { icon: c.icon }) : undefined} />;
+      break;
+    }
     case 'story':
       picture = <StoryCard title={v.title} emoji={v.emoji} sentences={v.sentences} statement={v.statement} onSay={onSay} />;
       break;

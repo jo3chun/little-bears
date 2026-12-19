@@ -1,5 +1,6 @@
 import type { LangPack } from './types';
 import { literacyEn } from './literacy/en';
+import { musicEn } from './music/en';
 
 const numbers = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 
@@ -38,7 +39,7 @@ export const strings = {
   'nav.close': 'Close',
 
   'home.welcome': 'Welcome to Little Bears!',
-  'home.intro': 'A calm place for little bears to count, read and write, one gentle step at a time.',
+  'home.intro': 'A calm place for little bears to count, read, write and make music, one gentle step at a time.',
   'home.start': 'Start learning',
   'home.parents': 'Parent area',
   'home.feature1': 'Five gentle levels per subject',
@@ -396,6 +397,7 @@ export const strings = {
   'update.ready': 'A new version is ready.',
   'update.reload': 'Update',
   ...literacyEn,
+  ...musicEn,
 } as const;
 
 export type StringKey = keyof typeof strings;

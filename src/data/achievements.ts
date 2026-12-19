@@ -30,5 +30,11 @@ export const achievements: Achievement[] = [
   { id: 'word-writer', icon: 'star', emoji: '✍️', color: '#D99A82', subject: 'writing' },
   { id: 'little-author', icon: 'star', emoji: '📝', color: '#8FA7B8', subject: 'writing' },
   { id: 'pencil-pro', icon: 'star', emoji: '🏆', color: '#343A35', subject: 'writing' },
+  { id: 'sound-explorer', icon: 'star', emoji: '👂', color: '#A8B9A0', subject: 'music' },
+  { id: 'rhythm-star', icon: 'star', emoji: '👏', color: '#A9C3D5', subject: 'music' },
+  { id: 'instrument-explorer', icon: 'star', emoji: '🎻', color: '#E5C77A', subject: 'music' },
+  { id: 'melody-master', icon: 'star', emoji: '🎶', color: '#D99A82', subject: 'music' },
+  { id: 'little-composer', icon: 'star', emoji: '🎼', color: '#8FA7B8', subject: 'music' },
+  { id: 'music-maestro', icon: 'star', emoji: '🏆', color: '#343A35', subject: 'music' },
   { id: 'little-learner', icon: 'star', emoji: '🐻', color: '#E5C77A' },
 ];

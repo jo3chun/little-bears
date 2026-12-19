@@ -11,6 +11,8 @@ import { Avatar } from '../components/common/AvatarPicker';
 import { ProfileForm } from '../components/common/ProfileForm';
 import { LanguageSelector } from '../components/navigation/LanguageSelector';
 import { allActivities, getActivity, levelPrefix, levelsOf, subjects } from '../data/levels';
+import { instrumentIds, sfxIds } from '../services/music';
+import { MusicIcon } from '../components/music/MusicIcon';
 import { useLanguage } from '../hooks/useLanguage';
 import { useProfiles } from '../hooks/useProfiles';
 import { useAppData, useSettings } from '../hooks/useAppData';
@@ -297,6 +299,33 @@ function Dashboard() {
   );
 }
 
+/** Music at a glance: what the child has explored and made. */
+function MusicReport({ child }: { child: ChildProfile }) {
+  const { t } = useLanguage();
+  const heard = child.music?.heard ?? [];
+  const inst = instrumentIds.filter((i) => heard.includes(i));
+  const sfx = sfxIds.filter((i) => heard.includes(i));
+  const rhythmSessions = child.history.filter((h) => h.activityId.startsWith('m2-') || h.activityId === 'm5-rhythm').length;
+  const songs = child.music?.songs.length ?? 0;
+  return (
+    <Section title={t('parent.music')} hint={t('parent.musicHint')}>
+      <div className="grid grid-cols-2 gap-3">
+        <Tile label={t('parent.instrumentsHeard')} value={`${inst.length}/${instrumentIds.length}`} />
+        <Tile label={t('parent.soundsHeard')} value={`${sfx.length}/${sfxIds.length}`} />
+        <Tile label={t('parent.rhythmSessions')} value={rhythmSessions} />
+        <Tile label={t('parent.songsMade')} value={songs} />
+      </div>
+      {inst.length ? (
+        <p className="mt-3 flex flex-wrap items-center gap-2" aria-label={inst.map((i) => t(`music.icon.${i}`)).join(', ')}>
+          {inst.map((i) => (
+            <MusicIcon key={i} id={i} size={36} />
+          ))}
+        </p>
+      ) : null}
+    </Section>
+  );
+}
+
 interface ReportProps {
   child: ChildProfile;
   locale: string;
@@ -338,7 +367,7 @@ function ChildReport({ child, locale, onPlay, onConfirm, onNotice, onEdit, onDel
             sub={`${all.correct + all.incorrect} ${t('parent.answers').toLowerCase()}`}
           />
         </div>
-        <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
+        <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
           {subjects.map((sub) => {
             const lv = currentLevel(child, sub.id);
             const pct = Math.round(overallProgress(child, sub.id) * 100);
@@ -425,7 +454,9 @@ function ChildReport({ child, locale, onPlay, onConfirm, onNotice, onEdit, onDel
           />
         </Section>
 
-        {subject === 'numbers' ? (
+        {subject === 'music' ? (
+          <MusicReport child={child} />
+        ) : subject === 'numbers' ? (
         <Section title={t('parent.struggles')} hint={t('parent.strugglesHint')}>
           {hard.length ? (
             <ul className="flex flex-wrap gap-3">

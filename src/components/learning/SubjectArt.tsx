@@ -1,5 +1,6 @@
 import type { Subject } from '../../types';
 import { ObjectIcon } from '../common/ObjectIcon';
+import { MusicIcon } from '../music/MusicIcon';
 
 /** A small, calm illustration for each learning world. */
 export function SubjectArt({ subject, size = 56 }: { subject: Subject; size?: number }) {
@@ -21,6 +22,16 @@ export function SubjectArt({ subject, size = 56 }: { subject: Subject; size?: nu
         </span>
         <span className="emoji" style={{ fontSize: size * 0.7 }}>
           📖
+        </span>
+      </span>
+    );
+  }
+  if (subject === 'music') {
+    return (
+      <span className="flex items-center gap-1" aria-hidden="true">
+        <MusicIcon id="xylophone" size={size * 1.05} />
+        <span className="emoji" style={{ fontSize: size * 0.7 }}>
+          🎵
         </span>
       </span>
     );

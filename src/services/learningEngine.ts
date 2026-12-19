@@ -1,5 +1,6 @@
 import type { ActivityDef, Choice, Exercise, Group, Lang, LevelDef, ObjectKind } from '../types';
 import { literacyGenerators, type LitContext } from './literacyEngine';
+import { musicGenerators } from './musicEngine';
 import { alphabet } from '../data/literacy/letters';
 import { ASSESSMENT_ID } from '../data/levels';
 import { pick, randInt, shuffle, type Rng } from './random';
@@ -443,9 +444,10 @@ function literacyContext(ctx: GenContext): LitContext {
 
 export function generateExercise(a: ActivityDef, ctx: GenContext): Exercise {
   const gen = a.subject === 'numbers' ? generators[a.type] : undefined;
-  const lit = a.subject !== 'numbers' ? literacyGenerators[a.type] : undefined;
-  if (!gen && !lit) throw new Error(`No generator for ${a.subject}/${a.type}`);
-  const base: Partial0 = gen ? gen(a, ctx) : lit!(a, literacyContext(ctx));
+  const mus = a.subject === 'music' ? musicGenerators[a.type] : undefined;
+  const lit = a.subject === 'reading' || a.subject === 'writing' ? literacyGenerators[a.type] : undefined;
+  if (!gen && !lit && !mus) throw new Error(`No generator for ${a.subject}/${a.type}`);
+  const base: Partial0 = gen ? gen(a, ctx) : mus ? mus(a, literacyContext(ctx)) : lit!(a, literacyContext(ctx));
   counter += 1;
   const difficulty: 1 | 2 | 3 = a.subject === 'numbers' ? difficultyOf(Math.max(base.focusNumber, base.answer)) : a.level <= 2 ? 1 : a.level <= 4 ? 2 : 3;
   return {
@@ -494,7 +496,7 @@ export function generateSession(a: ActivityDef, count: number, rng: Rng = Math.r
 
 /** Mixed final assessment drawn from every scored activity in the level. */
 export function generateAssessment(level: LevelDef, rng: Rng = Math.random, lang: Lang = 'en'): Exercise[] {
-  const pool = level.activities.filter((a) => !a.practiceOnly);
+  const pool = level.activities.filter((a) => !a.practiceOnly && !a.noAssessment);
   const order: ActivityDef[] = [];
   while (order.length < level.assessmentCount) order.push(...shuffle(rng, pool));
   const seen = new Set<string>();

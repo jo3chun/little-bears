@@ -9,6 +9,7 @@ import ExercisePage from './pages/ExercisePage';
 import RewardsPage from './pages/RewardsPage';
 import ParentDashboard from './pages/ParentDashboard';
 import NotFoundPage from './pages/NotFoundPage';
+import StudioPage from './pages/StudioPage';
 import { RequireProfile } from './components/navigation/RequireProfile';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { StorageWarning } from './components/common/StorageWarning';
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/learn/:subject/:levelId" element={<RequireProfile><LevelPage /></RequireProfile>} />
           <Route path="/play/:subject/:levelId/:activityId" element={<RequireProfile><ExercisePage /></RequireProfile>} />
           <Route path="/level/:levelId" element={<OldLevel />} />
+          <Route path="/studio" element={<RequireProfile><StudioPage /></RequireProfile>} />
           <Route path="/rewards" element={<RequireProfile><RewardsPage /></RequireProfile>} />
           <Route path="/parent" element={<ParentDashboard />} />
           <Route path="*" element={<NotFoundPage />} />

@@ -6,6 +6,7 @@ import { level4 } from './activities/level4';
 import { level5 } from './activities/level5';
 import { reading1, reading2, reading3, reading4, reading5 } from './activities/reading';
 import { writing1, writing2, writing3, writing4, writing5 } from './activities/writing';
+import { music1, music2, music3, music4, music5 } from './activities/music';
 
 export const ASSESSMENT_ID = 'assessment';
 
@@ -21,10 +22,11 @@ export const subjects: SubjectDef[] = [
   { id: 'numbers', color: '#A8B9A0', softColor: '#EEF2EA', deep: '#5F7657', emoji: '🔢' },
   { id: 'reading', color: '#A9C3D5', softColor: '#EAF1F6', deep: '#4C6D84', emoji: '📖' },
   { id: 'writing', color: '#D99A82', softColor: '#F7E8E1', deep: '#9C5239', emoji: '✏️' },
+  { id: 'music', color: '#B9A3CF', softColor: '#F1ECF6', deep: '#6E5690', emoji: '🎵' },
 ];
 
-export const subjectIds: Subject[] = ['numbers', 'reading', 'writing'];
-export const isSubject = (s: unknown): s is Subject => s === 'numbers' || s === 'reading' || s === 'writing';
+export const subjectIds: Subject[] = ['numbers', 'reading', 'writing', 'music'];
+export const isSubject = (s: unknown): s is Subject => typeof s === 'string' && (subjectIds as string[]).includes(s);
 export const getSubject = (s: Subject): SubjectDef => subjects.find((x) => x.id === s)!;
 
 const palette = [
@@ -64,6 +66,11 @@ export const levels: LevelDef[] = [
   make('writing', 3, writing3, { art: 'Aa', assessmentCount: 8, badgeId: 'letter-writer' }),
   make('writing', 4, writing4, { art: '✍️', assessmentCount: 6, badgeId: 'word-writer' }),
   make('writing', 5, writing5, { art: '📝', assessmentCount: 6, badgeId: 'little-author' }),
+  make('music', 1, music1, { art: '🐦 🐻', assessmentCount: 8, badgeId: 'sound-explorer' }),
+  make('music', 2, music2, { art: '👏 👏', assessmentCount: 8, badgeId: 'rhythm-star' }),
+  make('music', 3, music3, { art: '🎻 🥁', assessmentCount: 8, badgeId: 'instrument-explorer' }),
+  make('music', 4, music4, { art: '🎶', assessmentCount: 8, badgeId: 'melody-master' }),
+  make('music', 5, music5, { art: '🎼', assessmentCount: 6, badgeId: 'little-composer' }),
 ];
 
 export const levelIds: LevelId[] = [1, 2, 3, 4, 5];

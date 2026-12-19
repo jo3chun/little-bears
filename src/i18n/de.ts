@@ -1,5 +1,6 @@
 import type { LangPack, Strings } from './types';
 import { literacyDe } from './literacy/de';
+import { musicDe } from './music/de';
 
 // Swiss Standard German: "ss" instead of "ß".
 const numbers = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'];
@@ -41,7 +42,7 @@ export const strings: Strings = {
   'nav.close': 'Schliessen',
 
   'home.welcome': 'Willkommen bei Little Bears!',
-  'home.intro': 'Ein ruhiger Ort, an dem kleine Bären zählen, lesen und schreiben lernen, Schritt für Schritt.',
+  'home.intro': 'Ein ruhiger Ort, an dem kleine Bären zählen, lesen, schreiben und musizieren lernen, Schritt für Schritt.',
   'home.start': 'Los gehts',
   'home.parents': 'Elternbereich',
   'home.feature1': 'Fünf sanfte Stufen pro Fach',
@@ -399,6 +400,7 @@ export const strings: Strings = {
   'update.ready': 'Eine neue Version ist bereit.',
   'update.reload': 'Aktualisieren',
   ...literacyDe,
+  ...musicDe,
 };
 
 const pack: LangPack = {

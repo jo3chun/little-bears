@@ -5,13 +5,17 @@ Learning app for young children with a friendly bear cub as guide. Family use, n
 Hosted on Vercel (separate project). Preview inside Claude: https://claude.ai/artifact/Qa7mNAxmKoFQ8354uy6zBm
 
 ## What is inside
-- Three subjects, five levels each, one shared child profile and one parent area:
+- Four subjects, five levels each, one shared child profile and one parent area:
   - Numbers: counting, recognising numbers, comparing, first adding and taking away.
   - Reading: capital and small letters, letter sounds (Anlaut), building and spelling words, reading words and sentences, short stories with questions and story order.
   - Writing: tracing paths, lines, curves, circles and shapes; letters in stroke order (Basisschrift-like) on four writing lines; words; sentences with capital letter and full stop.
+  - Music: 1 Sound Explorers (everyday and animal sounds, high/low, loud/quiet, first instruments), 2 Little Rhythm Makers (fast/slow, rhythm cards, sound patterns, drum echo), 3 Instrument Explorers (meet and play 10 instruments, listening, hit/strings/blow families, names), 4 Melody Discoverers (up/down, which note is higher, note names C D E F G A B / H in German / do ré mi in French, melody echo, note patterns), 5 Little Composers (longer echoes, which melody, make a rhythm, make a melody, little band).
+- Music Studio (free play, no scores): piano with 2 octaves and 6 sounds, xylophone, drum pads, rhythm machine with tempo, composer (melody + drums), "My songs" saved on the device with replay and delete.
+- All music is synthesised with the Web Audio API (`src/services/music.ts`): no audio files, works offline, no recorded or copyrighted music. Every melody and rhythm is generated on the spot. Sound only starts when the child taps.
 - English, German (Swiss spelling, no ß) and French, with spoken instructions.
 - Apple Pencil first: once the Pencil touches the board, fingers and a resting palm are ignored (fingers work again after 15 s without the Pencil); ink follows Pencil pressure; smooth lines from all Pencil samples. Fingers work as before.
-- Stars, badges (incl. "Big Bear" for finishing everything) and certificates per level.
+- Stars, badges (incl. "Big Bear" for finishing everything; music: Sound Explorer, Rhythm Star, Instrument Explorer, Melody Master, Little Composer, Little Maestro) and certificates per level. 80% first-try answers completes an activity; wrong answers only bring a hint and another try.
+- Parent area for music: instruments discovered, everyday sounds heard, rhythm activities, songs made.
 - Progress stays on the device, with a private backup to the parent's Claude account inside the artifact.
 
 ## Developing

@@ -34,7 +34,7 @@ export default function HomePage() {
         <h1 className="mt-6 text-3xl font-black leading-tight sm:text-5xl">{t('home.welcome')}</h1>
         <p className="mt-4 max-w-xl text-lg text-muted sm:text-xl">{t('home.intro')}</p>
 
-        <ul className="mt-8 grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
+        <ul className="mt-8 grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
           {subjects.map((s) => (
             <li key={s.id} className="flex flex-col items-center gap-2 rounded-3xl px-3 py-4" style={{ background: s.softColor }}>
               <SubjectArt subject={s.id} size={40} />
