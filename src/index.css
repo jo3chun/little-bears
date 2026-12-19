@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito";
+
+@theme {
+  --color-cream: #FAF7F0;
+  --color-cream-deep: #F2ECDF;
+  --color-sage: #A8B9A0;
+  --color-sage-soft: #EEF2EA;
+  --color-sage-deep: #5F7657;
+  --color-dusty: #A9C3D5;
+  --color-dusty-soft: #EAF1F6;
+  --color-dusty-deep: #4C6D84;
+  --color-mustard: #E5C77A;
+  --color-mustard-soft: #FAF2DD;
+  --color-mustard-deep: #8A6D1F;
+  --color-terracotta: #D99A82;
+  --color-terracotta-soft: #F7E8E1;
+  --color-terracotta-deep: #9C5239;
+  --color-charcoal: #343A35;
+  --color-muted: #5E655F;
+  --color-line: #E6DFD0;
+  --font-sans: "Nunito Variable", "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --shadow-soft: 0 1px 2px rgb(52 58 53 / 0.06), 0 6px 20px -8px rgb(52 58 53 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(52 58 53 / 0.06), 0 14px 30px -12px rgb(52 58 53 / 0.25);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream text-charcoal font-sans antialiased;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 3px solid #4C6D84;
+    outline-offset: 3px;
+    border-radius: 14px;
+  }
+}
+
+@layer utilities {
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+  }
+  .numeral {
+    font-weight: 800;
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .letter {
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .reading {
+    letter-spacing: 0.01em;
+    word-spacing: 0.08em;
+  }
+  .emoji {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    line-height: 1;
+    font-weight: 400;
+  }
+  .no-select {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .pattern-dashed {
+    background-image: repeating-linear-gradient(135deg, rgb(52 58 53 / 0.06) 0 6px, transparent 6px 12px);
+  }
+}
+
+/* Gentle motion; all of it is switched off for people who prefer reduced motion. */
+@keyframes pop-in {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes float-up {
+  0% { transform: translate(var(--dx, 0), 0) scale(0.6); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(var(--dx, 0), -90px) scale(1); opacity: 0; }
+}
+@keyframes soft-nudge {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-4px); }
+  60% { transform: translateX(4px); }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes trace-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.trace-pulse { animation: trace-pulse 1.4s ease-in-out infinite; }
+@keyframes bear-wave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-18deg); }
+}
+.bear-wave { animation: bear-wave 1.2s ease-in-out 3; }
+@keyframes bear-hop {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+}
+.bear-hop { animation: bear-hop 0.6s ease-out 2; }
+.anim-pop { animation: pop-in 0.35s ease-out both; }
+.anim-fade { animation: fade-in 0.4s ease-out both; }
+.anim-nudge { animation: soft-nudge 0.4s ease-in-out; }
+.anim-float { animation: float-up 1.4s ease-out forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .anim-float { display: none; }
+}
+
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .certificate { box-shadow: none !important; break-inside: avoid; }
+}
